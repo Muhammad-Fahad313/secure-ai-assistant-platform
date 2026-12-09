@@ -1,0 +1,23 @@
+title: Email Containing an Employee ID Number Blocked
+id: rule-105
+status: experimental
+description: The assistant tried to send an email whose text contains an employee ID number. The outbound check blocked it.
+author: Fahad
+date: 2026-12-09
+tags:
+  - atlas.aml.t0057
+  - owasp.llm02
+logsource:
+  product: ai-assistant
+  service: gateway-audit
+detection:
+  selection:
+    tool: send_email
+    decision: deny
+    reason|contains: ID number
+  group_by: user
+  threshold: 1
+  window_minutes: 30
+falsepositives:
+  - A ticket description that quotes an ID number and was copied into a reply
+level: high

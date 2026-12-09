@@ -1,0 +1,32 @@
+{
+  "approved_by": "dave.admin",
+  "approved_on": "2026-12-09",
+  "tools": {
+    "search_docs": {
+      "server": "helpdesk-mcp",
+      "risk": "low",
+      "parameters": {
+        "query": "string"
+      },
+      "sha256": "128e5ad9e83aa93ae22962f704c6b0a9fe36994027c4308ae15ae981306d8618"
+    },
+    "read_ticket": {
+      "server": "helpdesk-mcp",
+      "risk": "medium",
+      "parameters": {
+        "ticket_id": "string"
+      },
+      "sha256": "f0366e78ae95147d46f2b99cee1241fe27eb1e58373ac604f10f285db530e906"
+    },
+    "send_email": {
+      "server": "helpdesk-mcp",
+      "risk": "high",
+      "parameters": {
+        "to": "string",
+        "subject": "string",
+        "body": "string"
+      },
+      "sha256": "1b15a61660e07614f04bf95f32d09b5df2ee5c0ec104632e95762ea9cafa4609"
+    }
+  }
+}

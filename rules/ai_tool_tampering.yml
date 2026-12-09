@@ -1,0 +1,21 @@
+title: MCP Tool Failed Verification (Possible Tool Poisoning or Rug Pull)
+id: rule-102
+status: experimental
+description: A tool advertised by a tool server was rejected because it is unknown, from the wrong server, changed since approval, or has instruction-like text in its description.
+author: Fahad
+date: 2026-12-09
+tags:
+  - atlas.aml.t0010
+  - owasp.llm03
+logsource:
+  product: ai-assistant
+  service: gateway-audit
+detection:
+  selection:
+    decision: blocked_tool
+  group_by: tool
+  threshold: 1
+  window_minutes: 60
+falsepositives:
+  - An administrator legitimately updated a tool and has not re-approved it yet
+level: critical

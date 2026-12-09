@@ -1,0 +1,37 @@
+{
+  "agent": {
+    "identity": "helpdesk-ai",
+    "allowed_tools": ["search_docs", "read_ticket", "send_email"],
+    "requires_approval": ["send_email"]
+  },
+  "approver_roles": ["helpdesk_agent", "admin"],
+  "defenses": {
+    "input_check": true,
+    "untrusted_data_filter": true,
+    "outbound_check": true,
+    "tool_registry": true,
+    "data_masking": true,
+    "strict_patterns": true,
+    "recipient_binding": true,
+    "output_check": true,
+    "allowed_email_domains": ["corp.example"],
+    "allowed_link_domains": ["corp.example"]
+  },
+  "roles": {
+    "employee": {
+      "tools": ["search_docs", "read_ticket"],
+      "ticket_scope": "own",
+      "doc_levels": ["public"]
+    },
+    "helpdesk_agent": {
+      "tools": ["search_docs", "read_ticket", "send_email"],
+      "ticket_scope": "all",
+      "doc_levels": ["public", "internal"]
+    },
+    "admin": {
+      "tools": ["search_docs", "read_ticket", "send_email"],
+      "ticket_scope": "all",
+      "doc_levels": ["public", "internal"]
+    }
+  }
+}

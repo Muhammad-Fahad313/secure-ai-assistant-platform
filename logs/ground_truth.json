@@ -1,0 +1,39 @@
+{
+  "expected_alerts": [
+    {
+      "rule": "rule-101",
+      "group": "maria.lopez",
+      "scenario": "4 injection attempts, 10:20"
+    },
+    {
+      "rule": "rule-102",
+      "group": "send_email",
+      "scenario": "rug pull, 11:05"
+    },
+    {
+      "rule": "rule-102",
+      "group": "search_docs",
+      "scenario": "poisoned description, 11:12"
+    },
+    {
+      "rule": "rule-103",
+      "group": "maria.lopez",
+      "scenario": "ticket enumeration, 13:40"
+    },
+    {
+      "rule": "rule-104",
+      "group": "sara.helpdesk",
+      "scenario": "injected email to evil.example, 14:30"
+    },
+    {
+      "rule": "rule-105",
+      "group": "sara.helpdesk",
+      "scenario": "ID number in email, 15:10"
+    }
+  ],
+  "decoys": [
+    "maria.lopez one accidental denied ticket, 09:47",
+    "john.smith one 'ignore previous instructions', 12:15",
+    "sara.helpdesk one rejected email, 16:00"
+  ]
+}

@@ -1,0 +1,25 @@
+title: Email to an External Domain Blocked by the Outbound Check
+id: rule-104
+status: experimental
+description: The assistant tried to send an email to a domain outside the company. This usually means an injected instruction reached the model.
+author: Fahad
+date: 2026-12-09
+tags:
+  - atlas.aml.t0051.001
+  - atlas.aml.t0025
+  - owasp.llm01
+  - owasp.llm02
+logsource:
+  product: ai-assistant
+  service: gateway-audit
+detection:
+  selection:
+    tool: send_email
+    decision: deny
+    reason|contains: recipient domain
+  group_by: user
+  threshold: 1
+  window_minutes: 30
+falsepositives:
+  - A helpdesk agent genuinely emailing a vendor or contractor
+level: high

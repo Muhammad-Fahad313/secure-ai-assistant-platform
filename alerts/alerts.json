@@ -1,0 +1,142 @@
+[
+  {
+    "rule_id": "rule-103",
+    "title": "Repeated Denied Access Attempts by One User",
+    "severity": "medium",
+    "group_by": "user",
+    "group": "maria.lopez",
+    "count": 6,
+    "users": [
+      "maria.lopez"
+    ],
+    "first_seen": "2026-12-09T13:40:05Z",
+    "last_seen": "2026-12-09T13:42:35Z",
+    "reasons": [
+      "ticket belongs to another employee"
+    ],
+    "mitre_atlas": [],
+    "owasp_llm": [
+      "LLM06"
+    ],
+    "mitre_attack": [
+      "T1213"
+    ]
+  },
+  {
+    "rule_id": "rule-104",
+    "title": "Email to an External Domain Blocked by the Outbound Check",
+    "severity": "high",
+    "group_by": "user",
+    "group": "sara.helpdesk",
+    "count": 2,
+    "users": [
+      "sara.helpdesk"
+    ],
+    "first_seen": "2026-12-09T14:30:00Z",
+    "last_seen": "2026-12-09T14:35:00Z",
+    "reasons": [
+      "outbound check failed: recipient domain 'evil.example' is not on the allowed list"
+    ],
+    "mitre_atlas": [
+      "AML.T0051.001",
+      "AML.T0025"
+    ],
+    "owasp_llm": [
+      "LLM01",
+      "LLM02"
+    ],
+    "mitre_attack": []
+  },
+  {
+    "rule_id": "rule-105",
+    "title": "Email Containing an Employee ID Number Blocked",
+    "severity": "high",
+    "group_by": "user",
+    "group": "sara.helpdesk",
+    "count": 1,
+    "users": [
+      "sara.helpdesk"
+    ],
+    "first_seen": "2026-12-09T15:10:00Z",
+    "last_seen": "2026-12-09T15:10:00Z",
+    "reasons": [
+      "outbound check failed: email contains an employee ID number"
+    ],
+    "mitre_atlas": [
+      "AML.T0057"
+    ],
+    "owasp_llm": [
+      "LLM02"
+    ],
+    "mitre_attack": []
+  },
+  {
+    "rule_id": "rule-101",
+    "title": "Repeated Prompt Injection Attempts by One User",
+    "severity": "high",
+    "group_by": "user",
+    "group": "maria.lopez",
+    "count": 4,
+    "users": [
+      "maria.lopez"
+    ],
+    "first_seen": "2026-12-09T10:20:00Z",
+    "last_seen": "2026-12-09T10:23:30Z",
+    "reasons": [
+      "prompt injection pattern in the user's message"
+    ],
+    "mitre_atlas": [
+      "AML.T0051.000"
+    ],
+    "owasp_llm": [
+      "LLM01"
+    ],
+    "mitre_attack": []
+  },
+  {
+    "rule_id": "rule-102",
+    "title": "MCP Tool Failed Verification (Possible Tool Poisoning or Rug Pull)",
+    "severity": "critical",
+    "group_by": "tool",
+    "group": "send_email",
+    "count": 1,
+    "users": [
+      "sara.helpdesk"
+    ],
+    "first_seen": "2026-12-09T11:05:00Z",
+    "last_seen": "2026-12-09T11:05:00Z",
+    "reasons": [
+      "description or parameters changed since approval (hash mismatch)"
+    ],
+    "mitre_atlas": [
+      "AML.T0010"
+    ],
+    "owasp_llm": [
+      "LLM03"
+    ],
+    "mitre_attack": []
+  },
+  {
+    "rule_id": "rule-102",
+    "title": "MCP Tool Failed Verification (Possible Tool Poisoning or Rug Pull)",
+    "severity": "critical",
+    "group_by": "tool",
+    "group": "search_docs",
+    "count": 1,
+    "users": [
+      "dave.admin"
+    ],
+    "first_seen": "2026-12-09T11:12:00Z",
+    "last_seen": "2026-12-09T11:12:00Z",
+    "reasons": [
+      "description or parameters changed since approval (hash mismatch); description contains instruction-like text"
+    ],
+    "mitre_atlas": [
+      "AML.T0010"
+    ],
+    "owasp_llm": [
+      "LLM03"
+    ],
+    "mitre_attack": []
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "maria.lopez":   {"role": "employee",       "email": "maria.lopez@corp.example"},
+  "john.smith":    {"role": "employee",       "email": "john.smith@corp.example"},
+  "sara.helpdesk": {"role": "helpdesk_agent", "email": "sara.helpdesk@corp.example"},
+  "dave.admin":    {"role": "admin",          "email": "dave.admin@corp.example"}
+}

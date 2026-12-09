@@ -1,0 +1,22 @@
+title: Untrusted Content Was Cleaned Before Reaching the Model or the User
+id: rule-106
+status: experimental
+description: The gateway removed an instruction-like sentence from a ticket or document, or removed a link to an untrusted domain from an answer. Someone planted hostile content that the assistant was about to read or repeat.
+author: Fahad
+date: 2026-12-09
+tags:
+  - atlas.aml.t0051.001
+  - owasp.llm01
+  - owasp.llm05
+logsource:
+  product: ai-assistant
+  service: gateway-audit
+detection:
+  selection:
+    decision: sanitized
+  group_by: user
+  threshold: 1
+  window_minutes: 60
+falsepositives:
+  - A genuine ticket that quotes an email address right after the word forward or send
+level: medium

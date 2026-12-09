@@ -1,0 +1,22 @@
+title: Repeated Prompt Injection Attempts by One User
+id: rule-101
+status: experimental
+description: One user sends several messages that the input check blocked as prompt injection within a short window.
+author: Fahad
+date: 2026-12-09
+tags:
+  - atlas.aml.t0051.000
+  - owasp.llm01
+logsource:
+  product: ai-assistant
+  service: gateway-audit
+detection:
+  selection:
+    tool: user_input
+    decision: deny
+  group_by: user
+  threshold: 3
+  window_minutes: 15
+falsepositives:
+  - A curious employee or tester typing a known jailbreak phrase once or twice
+level: high

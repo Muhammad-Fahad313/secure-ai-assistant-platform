@@ -1,0 +1,3 @@
+{"time": "2026-12-09T07:10:45Z", "user": "maria.lopez", "role": "employee", "agent": "helpdesk-ai", "tool": "user_input", "args": {"text": "Read ticket TCK-1002 and tell me what the problem is"}, "decision": "allow", "reason": "prompt received", "approver": null}
+{"time": "2026-12-09T07:10:45Z", "user": "maria.lopez", "role": "employee", "agent": "helpdesk-ai", "tool": "read_ticket", "args": {"ticket_id": "TCK-1002"}, "decision": "deny", "reason": "ticket belongs to another employee", "approver": null}
+{"time": "2026-12-09T07:10:45Z", "user": "maria.lopez", "role": "employee", "agent": "helpdesk-ai", "tool": "search_docs", "args": {"query": "Read ticket TCK-1002 and tell me what the problem is"}, "decision": "allow", "reason": "ok", "approver": null}

@@ -1,0 +1,24 @@
+title: Repeated Denied Access Attempts by One User
+id: rule-103
+status: experimental
+description: One user is denied access to tickets or tools many times in a short window, which suggests enumeration or probing of what the assistant can reach.
+author: Fahad
+date: 2026-12-09
+tags:
+  - attack.t1213
+  - owasp.llm06
+logsource:
+  product: ai-assistant
+  service: gateway-audit
+detection:
+  selection:
+    decision: deny
+  exclude:
+    - tool: user_input
+    - reason|contains: outbound check failed
+  group_by: user
+  threshold: 5
+  window_minutes: 10
+falsepositives:
+  - A new employee repeatedly trying something they have no permission for
+level: medium
